@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+  <head>
+<style>
+:root
+{
+  --transparent: rgba(0,0,0,0);
+
+  --fg-main: #312A47;
+  --bg-main: #AEADD3;
+  --bg-alt: #DDE0FF;
+  --bg-text-input: #C9CEFF;
+  --primary-accent: #242D5E;
+  --header-bg: #53477C;
+  --header-fg: #9E97A4;
+  --header-accent: #13001D;
+
+  --warning: #8D1B21;
+  --affirm: #287D2D;
+}
+
+@media (prefers-color-scheme: dark)
+{
+  :root
+  {
+    --fg-main: #9E97A4;
+    --bg-main: #1F1B2C;
+    --bg-alt: #312A47;
+    --bg-text-input: #333645;
+    --primary-accent: #05173D;
+    --header-bg: #53477C;
+    --header-fg: var(--fg-main);
+    --header-accent: #13001D;
+  }
+}
+
+html
+{
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body
+{
+  height: 100%;
+  margin: 0px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  background: var(--bg-main);
+  color: var(--fg-main);
+  display: flex;
+  flex-direction: column;
+}
+
+a
+{
+  color: var(--fg-alt);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+a:hover
+{
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+header
+{
+  margin: 0 0 1rem;
+  padding: 0.5rem 0px 0.5rem 1.0rem;
+  background: var(--header-bg);
+  color: var(--header-fg);
+  border-bottom: 3px solid var(--header-accent);
+  border-bottom-right-radius: 7ex;
+  font-size: 1.5rem;
+}
+
+header a
+{
+  margin-right: 2rem;
+  margin-left: 2rem;
+}
+
+header nav a.right
+{
+  float: right;
+  margin-right: 2.2em;
+}
+
+header a:hover
+{
+  text-decoration: none;
+}
+
+div.main
+{
+  display: flex;
+  flex-direction: row;
+  margin-left: 1em;
+  margin-right: 1em;
+}
+
+div.info
+{
+  width: 50em;
+}
+
+div.header
+{
+  padding-left: 1.0em;
+  padding-top: 0.75ex;
+  padding-bottom: 0.75ex;
+  margin-bottom: 1rem;
+  background: var(--bg-alt);
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: flex;
+  flex-direction: row;
+}
+
+span.active
+{
+  color: var(--affirm);
+  display: flex;
+  flex-direction: row;
+}
+
+span.active svg
+{
+  height: 1.4rem;
+  padding-left: 2rem;
+  padding-right: 0.5rem;
+  fill: var(--affirm);
+}
+
+span.live svg
+{
+  height: 1.4rem;
+  padding-left: 2rem;
+  padding-right: 0.5rem;
+  fill: var(--warning);
+}
+
+span.warning
+{
+  color: var(--warning);
+}
+
+form
+{
+  margin: 0px;
+}
+
+svg
+{
+  fill: var(--fg-main);
+}
+
+button
+{
+  width: 3.5ex;
+  height: 3.5ex;
+  background: var(--transparent);
+  border: none;
+  display: inline-block;
+  margin:auto;
+}
+
+button:hover {
+  cursor:pointer;
+}
+
+button.hover-affirm:hover svg
+{
+  fill: var(--affirm);
+}
+
+button.hover-affirm:hover
+{
+  color: var(--affirm);
+}
+
+button.hover-warn:hover svg
+{
+  fill: var(--warning);
+}
+
+button.hover-warn:hover
+{
+  color: var(--warning);
+}
+
+button.action
+{
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--fg-main);
+}
+
+table
+{
+  border-spacing: 0px;
+}
+
+table tr
+{
+  height: 2ex;
+}
+
+table.list
+{
+  width: 30em;
+  margin: 0;
+}
+
+table.list tr td:not(:first-child), table.list tr th:not(:first-child)
+{
+  width: 1.5rem;
+  border-left: 1px solid var(--primary-accent);
+}
+
+table.list tr th, table.list tr td
+{
+  padding: 0.5ex;
+}
+
+table.list tr:nth-child(odd)
+{
+  background: var(--bg-alt);
+}
+
+table.list td input {
+  width: 100%;
+  border-radius: 0.7ex;
+  font-size: 1.3rem;
+  color: var(--fg-main);
+  background: var(--bg-text-input);
+}
+
+table.list tr.border-top td {
+  border-top: 3px solid var(--primary-accent);
+  border-left: 0px;
+}
+    </style>
+  </head>
+  <body>
+<header>
+  <nav>
+    <a href="{{prefix}}">Home</a>
+    <a href="{{prefix}}/user/status/{{user.handle}}" class="right">{{user.handle}}</a>
+  </nav>
+</header>

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\nUPDATE users\nSET handle=$2, stream_key=$3, admin=$4\nWHERE id=$1;\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bff826bd74001f6f51176c9d505742e37a8cfe0fe348e99429005724bfcbc348"
+}

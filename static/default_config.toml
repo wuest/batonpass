@@ -1,0 +1,94 @@
+[core]
+# Which port on which the application webserver will listen.  This port is used
+# both for administrative functions and authenticating incoming RTMP streams.
+#
+# Default: 3030
+port = 3030
+
+# Whether to restrict the server to localhost-only, or to listen on all
+# interfaces.  By default this erver listens only on 127.0.0.1, which is
+# appropriate for operation behind an nginx proxy.  If this needs to be reached
+# directly over a network (e.g. running in a Docker container), set this to
+# false.
+#
+# Default: true
+local_only = true
+
+# Twitch username of the primary admin user.  This user will always be able to
+# log in to the application and take administrative actions.
+#
+# Default: "twitchusernameshaveamaxlengthof25characterssothisusernameisinvalid"
+primary_admin = "twitchusernameshaveamaxlengthof25characterssothisusernameisinvalid"
+
+# The application's Client ID.  This identifies your application to the user and
+# is exposed in the query string when authenticating.
+# This is NOT CONSIDERED A SECRET
+#
+# Default: "TWITCHCLIENTID1234567890abcdef"
+client_id = "TWITCHCLIENTID1234567890abcdef"
+
+# The application's Client Secret.  This absolutely must be kept secret, as it
+# proves to Twitch that you are who you say you are.
+# THIS IS A SECRET YOU MUST PROTECT
+#
+# Default: "TWITCHCLIENTSECRET1234567890ab"
+secret = "TWITCHCLIENTSECRET1234567890ab"
+
+# The hostname used for generating the redirect link for twitch oauth
+# redirection including the protocol.  For development, this will usually be
+# "http://localhost:<port>" with whatever port is set to above.  For
+# production environments, this will be e.g. "https://example.com" -- note that
+# the prefix is defined separately.
+#
+# Default: "http://localhost:3030"
+hostname = "http://localhost:3030"
+
+# The path prefix for generating the redirect link for twitch oauth
+# redirection. This should not contain a leading or trailing slash.  The main
+# purpose of this value is in nginx proxy_pass configurations. When the value
+# is an empty string, no path will be appended to the hostname.
+#
+# Examples:
+# hostname = "http://localhost:3030" and prefix = ""
+#     generates "http://localhost:3030/twitch?..."
+# hostname = "https://example.og" and prefix = "rtmp"
+#     generates "https://example.org/rtmp/twitch?..."
+#
+# Default: ""
+prefix = ""
+
+# MP4 file to play when a live RTMP source goes offline or there is no focus
+# selected for a live RTMP target.
+#
+# Default: "/etc/batonpass/commercial_break.mp4"
+offline_video = "/etc/batonpass/commercial_break.mp4"
+
+[database]
+# The host to connect to postgresql on.
+#
+# Default: "localhost"
+host = "localhost"
+
+# The host on which the postgresql server is running.
+#
+# Default: 5432
+port = 5432
+
+# The database user.  The default value aligns with the development script at
+# script/psql.  Please create a user dedicated to the application when
+# working outside of isolated development environments.
+#
+# Default: "postgres"
+username = "postgres"
+
+# The database password.  The default value aligns with the development script
+# at script/psql.  Please create a user dedicated to the application when
+# working outside of isolated development environments.
+#
+# Default: "postgres"
+password = "postgres"
+
+# The database to use for the service.
+#
+# Default: "batonpass"
+database = "batonpass"

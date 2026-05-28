@@ -1,0 +1,41 @@
+{% include "__header.html" %}
+
+<div class="main">
+  <div class="info">
+    <div class="header">
+      <span>{{focused_user.handle}}</span>
+      {% match focused_status %}
+        {% when stream::RtmpStatus::Active %}
+          <span class="active">
+            {% include "icons/record.svg" %} Active
+          </span>
+        {% when stream::RtmpStatus::Live %}
+          <span class="live">
+            {% include "icons/camera.svg" %} LIVE
+          </span>
+        {% when stream::RtmpStatus::Inactive %}
+      {% endmatch %}
+    </div>
+
+      {% if focused_user == user %}
+        <div>
+          <a href="{{prefix}}/obs/profile/BatonPass_OBS_Profile.zip">Broadcast Profile</a>
+        </div>
+      {% endif %}
+      {% if focused_user != user %}
+          <!--
+        <div>
+          <form action="{{prefix}}/user/delete" method="post">
+            <span class="warning">Delete User {{focused_user.handle}}: </span>
+            <input type="hidden" name="user-id" id="del-user-button-{{focused_user.id}}" value="{{focused_user.id}}"/>
+            <button class="hover-warn">
+              {% include "icons/trashcan.svg" %}
+            </button>
+          </form>
+        </div>
+          -->
+      {% endif %}
+  </div>
+</div>
+
+{% include "__footer.html" %}

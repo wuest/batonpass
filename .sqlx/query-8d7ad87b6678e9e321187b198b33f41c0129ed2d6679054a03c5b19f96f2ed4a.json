@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\nDELETE FROM sessions\nWHERE created_at < (NOW() - INTERVAL '1 DAY')\n   OR updated_at < (NOW() - INTERVAL '4 HOUR');\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "8d7ad87b6678e9e321187b198b33f41c0129ed2d6679054a03c5b19f96f2ed4a"
+}

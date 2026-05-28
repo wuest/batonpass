@@ -1,0 +1,98 @@
+{% include "__header.html" %}
+
+<div class="main">
+  <div class="info">
+    <table class="list">
+      <tr>
+        <th>User</th>
+        <th>Live</th>
+      </tr>
+
+      {% for ((u, s)) in users %}
+        {% if u == user %} 
+          <tr>
+            <td>
+              <a href="{{prefix}}/user/status/{{user.handle}}">{{user.handle}}</a>
+            </td>
+            <td>
+              {% match s %}
+                {% when stream::RtmpStatus::Active %}
+                  <span class="active">
+                    {% include "icons/record.svg" %}
+                  </span>
+                {% when stream::RtmpStatus::Live %}
+                  <span class="live">
+                    {% include "icons/camera.svg" %}
+                  </span>
+                {% when stream::RtmpStatus::Inactive %}
+              {% endmatch %}
+            </td>
+          </tr>
+        {% endif %} 
+      {% endfor %}
+
+      {% for (u, s) in users %}
+        {% if u != user %} 
+          <tr>
+            <td>
+              <a href="{{prefix}}/user/status/{{u.handle}}">{{u.handle}}</a>
+            </td>
+            <td>
+              {% match s %}
+                {% when stream::RtmpStatus::Active %}
+                  <span class="active">
+                    {% include "icons/record.svg" %}
+                  </span>
+                {% when stream::RtmpStatus::Live %}
+                  <span class="live">
+                    {% include "icons/camera.svg" %}
+                  </span>
+                {% when stream::RtmpStatus::Inactive %}
+              {% endmatch %}
+            </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+
+      {% if user.admin %}
+        <tr class="border-top">
+          <form action="{{prefix}}/user/add" method="post">
+            <td>
+              <input type="text" name="user-handle" id="add-user-handle" placeholder="Twitch handle (e.g. tinahacks)" required/>
+            </td>
+            <td>
+              <button class="hover-affirm">
+                {% include "icons/add-empty.svg" %}
+              </button>
+            </td>
+          </form>
+        </tr>
+      {% endif %}
+
+    </table>
+  </div>
+  <div class="info">
+    <table class="list">
+      <tr>
+        <th>Stream Targets</th>
+        <th>Live</th>
+      </tr>
+      {% for (receiver, r_live) in rtmp_receivers %}
+        <tr>
+          <td>
+            <a href="{{prefix}}/rtmp_receiver/{{receiver.id}}">{{receiver.display_name}}</a>
+          </td>
+          <td>
+            {% if r_live %}
+              <span class="live">
+                {% include "icons/camera.svg" %}
+              </span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+
+{% include "__footer.html" %}

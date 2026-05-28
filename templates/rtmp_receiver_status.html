@@ -1,0 +1,94 @@
+{% include "__header.html" %}
+
+<div class="main">
+  <div class="info">
+    <div class="header">
+      {% if live %}
+        <span>{{rtmp_receiver.display_name}} - CURRENTLY LIVE</span>
+      {% else %}
+        <span>{{rtmp_receiver.display_name}}</span>
+      {% endif %}
+    </div>
+
+    {% if user.admin %}
+      <div>
+          {% if live %}
+            <span class="info">Currently live!</span>
+      <br/> <br/> <br/>
+            <form action="{{prefix}}/rtmp_receiver/{{rtmp_receiver.id}}/cut" method="post">
+              <button class="action">CUT</button>
+            </form>
+          {% else %}
+            <span class="info">Currently offline</span>
+      <br/> <br/> <br/>
+            <form action="{{prefix}}/rtmp_receiver/{{rtmp_receiver.id}}/go_live" method="post">
+              <button class="action hover-warn">GO LIVE</button>
+            </form>
+          {% endif %}
+      </div>
+    {% endif %}
+
+  </div>
+  <div class="preview">
+    <div class="header">Target Stream</div>
+    <table class="user-list">
+      <tr>
+        <th>User</th>
+        <th>Live</th>
+        <th>Sub</th>
+      </tr>
+      {% for ((u, s)) in users %}
+        <tr>
+          <td>
+            {% match subscription %}
+              {% when Some(s_u) %}
+                {% if s_u == u %}
+                  <b>{{u.handle}} (Current focus)</b>
+                {% else %}
+                  {{u.handle}}
+                {% endif %}
+              {% else %}
+                {{u.handle}}
+            {% endmatch %}
+          </td>
+          <td>
+            {% match s %}
+              {% when stream::RtmpStatus::Active %}
+                <span class="active">
+                  {% include "icons/record.svg" %}
+                </span>
+              {% when stream::RtmpStatus::Live %}
+                <span class="live">
+                  {% include "icons/camera.svg" %}
+                </span>
+              {% when stream::RtmpStatus::Inactive %}
+            {% endmatch %}
+          </td>
+          <td>
+            {% match subscription %}
+              {% when Some(s_u) %}
+                {% if u == s_u %}
+                <form action="{{prefix}}/rtmp_receiver/{{rtmp_receiver.id}}/unsubscribe" method="post">
+                  <button class="action warn">Unfocus</button>
+                </form>
+                {% else %}
+                  <form action="{{prefix}}/rtmp_receiver/{{rtmp_receiver.id}}/subscribe" method="post">
+                    <input type="hidden" name="user-id" value="{{u.id}}"/>
+                    <button class="action warn">Focus</button>
+                  </form>
+                {% endif %}
+              {% else %}
+                <form action="{{prefix}}/rtmp_receiver/{{rtmp_receiver.id}}/subscribe" method="post">
+                  <input type="hidden" name="user-id" value="{{u.id}}"/>
+                  <button class="action warn">Focus</button>
+                </form>
+            {% endmatch %}
+          </td>
+        </tr>
+      {% endfor %}
+  </div>
+
+</div>
+
+
+{% include "__footer.html" %}
